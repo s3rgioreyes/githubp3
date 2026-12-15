@@ -1,18 +1,21 @@
 #include <iostream>
 #include <vector>
 #include <limits>
-#include "Figura.h"
-#include <iostream>
-#include <vector>
-#include <limits>
 #include <string>
 #include "Figura.h"
 #include "Circulo.h"
 #include "Rectangulo.h"
 #include "Triangulo .h"
 #include "Cuadrado.h"
+#include "Rombo.h"
+#include "Trapecio.h"
 
 using namespace std;
+
+void limpiarEntrada() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
 
 double leerPositivo(const string& mensaje) {
     double valor = 0.0;
@@ -22,14 +25,8 @@ double leerPositivo(const string& mensaje) {
             return valor;
         }
         cout << "Entrada invalida. Ingresa un numero mayor que 0.\n";
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        limpiarEntrada();
     }
-}
-
-void limpiarEntrada() {
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
 int main() {
@@ -44,8 +41,10 @@ int main() {
         cout << "2. Rectangulo\n";
         cout << "3. Triangulo (por 3 lados)\n";
         cout << "4. Cuadrado\n";
-        cout << "5. Mostrar todas las figuras ingresadas\n";
-        cout << "6. Salir\n";
+        cout << "5. Rombo\n";
+        cout << "6. Trapecio\n";
+        cout << "7. Mostrar todas las figuras ingresadas\n";
+        cout << "8. Salir\n";
         cout << "Elige una opcion: ";
 
         if (!(cin >> opcion)) {
@@ -84,6 +83,22 @@ int main() {
             f->mostrarDetalles();
             figurasRegistradas.push_back(f);
         } else if (opcion == 5) {
+            double D = leerPositivo("Ingresa la diagonal mayor del rombo: ");
+            double d = leerPositivo("Ingresa la diagonal menor del rombo: ");
+            double l = leerPositivo("Ingresa el lado del rombo: ");
+            Figura* f = new Rombo(D, d, l);
+            f->mostrarDetalles();
+            figurasRegistradas.push_back(f);
+        } else if (opcion == 6) {
+            double B = leerPositivo("Ingresa la base mayor del trapecio: ");
+            double b = leerPositivo("Ingresa la base menor del trapecio: ");
+            double h = leerPositivo("Ingresa la altura del trapecio: ");
+            double l1 = leerPositivo("Ingresa el lado izquierdo del trapecio: ");
+            double l2 = leerPositivo("Ingresa el lado derecho del trapecio: ");
+            Figura* f = new Trapecio(B, b, h, l1, l2);
+            f->mostrarDetalles();
+            figurasRegistradas.push_back(f);
+        } else if (opcion == 7) {
             if (figurasRegistradas.empty()) {
                 cout << "\nAun no has registrado ninguna figura.\n";
             } else {
@@ -92,13 +107,13 @@ int main() {
                     f->mostrarDetalles();
                 }
             }
-        } else if (opcion == 6) {
+        } else if (opcion == 8) {
             cout << "\nLiberando memoria y saliendo del programa...\n";
         } else {
             cout << "Opcion no valida. Intenta de nuevo.\n";
         }
 
-    } while (opcion != 6);
+    } while (opcion != 8);
 
     for (Figura* f : figurasRegistradas) {
         delete f;
